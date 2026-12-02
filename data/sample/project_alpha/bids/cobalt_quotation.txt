@@ -1,0 +1,28 @@
+COBALT SWITCHGEAR CO. (FICTIONAL SAMPLE VENDOR)
+FIRM QUOTATION CQ-55120  Rev 1                                  November 26, 2026
+Project: Project Alpha, Data Hall 2 - LV Switchgear per Spec 26 23 00
+
+PRICING SUMMARY
+  Item 1  SWGR-2A switchgear lineup, per spec ...................... $624,300
+  Item 2  SWGR-2B switchgear lineup, per spec ...................... $624,300
+  Item 3  Field start-up & commissioning, 10 days .................. $34,200
+  Item 4  Arc flash and coordination study ......................... Included
+  Total Net Price (Items 1-4) ...................................... $1,282,800
+
+  Optional adder A1: Factory witness test, 2 owner reps ............ $16,900
+  Optional adder A2: Spare breakers, one per frame size ............ $59,400
+  Optional adder A3: Extend warranty to 36 months .................. $12,500
+
+SCOPE NOTES
+  - Freight: FOB jobsite, full freight allowed.
+  - Offloading and setting on pads: included, by Cobalt field crew.
+  - Submittal drawings: 2 weeks after PO.
+  - Training: included, 2 sessions x 8 hours.
+  - O&M manuals: included.
+  - Warranty: 24 months from energization.
+
+COMMERCIAL
+  - Lead time: 63-67 weeks after approved drawings.
+  - Validity: 45 days.
+  - Prices are firm except for steel and copper surcharges in effect at time of shipment.
+  - Terms: 20% at drawing approval, 80% net 30 after delivery.

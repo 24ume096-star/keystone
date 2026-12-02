@@ -1,0 +1,1817 @@
+{
+  "$defs": {
+    "AgentMeta": {
+      "properties": {
+        "agent": {
+          "title": "Agent",
+          "type": "string"
+        },
+        "agent_version": {
+          "default": "1.0.0",
+          "title": "Agent Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "keystone/1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "duration_ms": {
+          "default": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "models": {
+          "items": {
+            "$ref": "#/$defs/ModelUse"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "agent",
+        "run_id"
+      ],
+      "title": "AgentMeta",
+      "type": "object"
+    },
+    "AwardRecommendation": {
+      "properties": {
+        "award_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Award To"
+        },
+        "runner_up": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runner Up"
+        },
+        "margin_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Margin Pct"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "award_to",
+        "reasons"
+      ],
+      "title": "AwardRecommendation",
+      "type": "object"
+    },
+    "BidLevelingReport": {
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/AgentMeta"
+        },
+        "package": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Package"
+        },
+        "bidders": {
+          "items": {
+            "$ref": "#/$defs/BidSummary"
+          },
+          "title": "Bidders",
+          "type": "array"
+        },
+        "matrix": {
+          "items": {
+            "$ref": "#/$defs/ScopeLine"
+          },
+          "title": "Matrix",
+          "type": "array"
+        },
+        "recommendation": {
+          "$ref": "#/$defs/AwardRecommendation"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "human_review": {
+          "$ref": "#/$defs/HumanReview"
+        }
+      },
+      "required": [
+        "meta",
+        "package",
+        "bidders",
+        "matrix",
+        "recommendation",
+        "confidence",
+        "human_review"
+      ],
+      "title": "BidLevelingReport",
+      "type": "object"
+    },
+    "BidSummary": {
+      "properties": {
+        "bidder_id": {
+          "title": "Bidder Id",
+          "type": "string"
+        },
+        "vendor_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vendor Name"
+        },
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "base_price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Price"
+        },
+        "currency": {
+          "default": "USD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "base_price_citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Citation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "plugs": {
+          "items": {
+            "$ref": "#/$defs/Plug"
+          },
+          "title": "Plugs",
+          "type": "array"
+        },
+        "leveled_price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Base + priced plugs. A lower bound when unpriced_gaps is non-empty.",
+          "title": "Leveled Price"
+        },
+        "unpriced_gaps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unpriced Gaps",
+          "type": "array"
+        },
+        "quoted_lead_time_weeks": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quoted Lead Time Weeks"
+        },
+        "lead_time_citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Citation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "declared_deviations": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Declared Deviations",
+          "type": "array"
+        },
+        "compliance_action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SubmittalAction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "undeclared_deviations": {
+          "description": "Deviations compliance found that the bid did not declare.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Undeclared Deviations",
+          "type": "array"
+        },
+        "risk_points": {
+          "default": 0.0,
+          "title": "Risk Points",
+          "type": "number"
+        },
+        "risk_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risk Notes",
+          "type": "array"
+        },
+        "disqualified": {
+          "default": false,
+          "title": "Disqualified",
+          "type": "boolean"
+        },
+        "rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rank"
+        }
+      },
+      "required": [
+        "bidder_id",
+        "doc_id"
+      ],
+      "title": "BidSummary",
+      "type": "object"
+    },
+    "BidderOutlook": {
+      "properties": {
+        "bidder_id": {
+          "title": "Bidder Id",
+          "type": "string"
+        },
+        "vendor_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Vendor Name"
+        },
+        "leveled_price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Leveled Price"
+        },
+        "unpriced_gaps": {
+          "title": "Unpriced Gaps",
+          "type": "integer"
+        },
+        "compliance_action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SubmittalAction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lead_time_p50_weeks": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lead Time P50 Weeks"
+        },
+        "lead_time_p90_weeks": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lead Time P90 Weeks"
+        },
+        "finish_p80": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finish P80"
+        },
+        "expected_delay_days": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected Delay Days"
+        },
+        "delay_cost": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Delay Cost"
+        },
+        "risk_adjusted_cost": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Risk Adjusted Cost"
+        },
+        "eligible": {
+          "title": "Eligible",
+          "type": "boolean"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "bidder_id",
+        "vendor_name",
+        "leveled_price",
+        "unpriced_gaps",
+        "compliance_action",
+        "lead_time_p50_weeks",
+        "lead_time_p90_weeks",
+        "finish_p80",
+        "expected_delay_days",
+        "delay_cost",
+        "risk_adjusted_cost",
+        "eligible",
+        "notes"
+      ],
+      "title": "BidderOutlook",
+      "type": "object"
+    },
+    "Citation": {
+      "description": "A pointer to the exact place a fact came from. `quote` is verbatim source text.",
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "quote": {
+          "description": "Verbatim text from the source (verified by the grounding check).",
+          "title": "Quote",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "line_start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Start"
+        },
+        "line_end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line End"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Human-readable locator, e.g. 'p.2 L14' or 'row 37'.",
+          "title": "Locator"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "verified": {
+          "default": false,
+          "description": "True once the quote was found in the source document.",
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "doc_id",
+        "quote"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ComplianceItem": {
+      "properties": {
+        "requirement": {
+          "$ref": "#/$defs/Requirement"
+        },
+        "status": {
+          "$ref": "#/$defs/ComplianceStatus"
+        },
+        "found": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the submittal states, verbatim-normalized.",
+          "title": "Found"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "evidence": {
+          "description": "Submittal citations.",
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        }
+      },
+      "required": [
+        "requirement",
+        "status",
+        "explanation",
+        "confidence"
+      ],
+      "title": "ComplianceItem",
+      "type": "object"
+    },
+    "ComplianceReport": {
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/AgentMeta"
+        },
+        "spec_doc": {
+          "title": "Spec Doc",
+          "type": "string"
+        },
+        "submittal_doc": {
+          "title": "Submittal Doc",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ComplianceItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Counts",
+          "type": "object"
+        },
+        "critical_deviations": {
+          "description": "req_ids",
+          "items": {
+            "type": "string"
+          },
+          "title": "Critical Deviations",
+          "type": "array"
+        },
+        "recommended_action": {
+          "$ref": "#/$defs/SubmittalAction"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "human_review": {
+          "$ref": "#/$defs/HumanReview"
+        }
+      },
+      "required": [
+        "meta",
+        "spec_doc",
+        "submittal_doc",
+        "items",
+        "counts",
+        "recommended_action",
+        "confidence",
+        "human_review"
+      ],
+      "title": "ComplianceReport",
+      "type": "object"
+    },
+    "ComplianceStatus": {
+      "enum": [
+        "COMPLIES",
+        "DEVIATES",
+        "MISSING",
+        "NEEDS_REVIEW"
+      ],
+      "title": "ComplianceStatus",
+      "type": "string"
+    },
+    "Condition": {
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/ConditionCategory"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        },
+        "citation": {
+          "$ref": "#/$defs/Citation"
+        }
+      },
+      "required": [
+        "category",
+        "text",
+        "severity",
+        "why",
+        "citation"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "ConditionCategory": {
+      "enum": [
+        "validity",
+        "escalation",
+        "tariff",
+        "freight",
+        "payment",
+        "warranty",
+        "liability",
+        "lead_time",
+        "deviation",
+        "other"
+      ],
+      "title": "ConditionCategory",
+      "type": "string"
+    },
+    "Confidence": {
+      "properties": {
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "score",
+        "rationale"
+      ],
+      "title": "Confidence",
+      "type": "object"
+    },
+    "CrossCheck": {
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "bidder_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bidder Id"
+        },
+        "finding": {
+          "title": "Finding",
+          "type": "string"
+        },
+        "agents": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Agents",
+          "type": "array"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "blocker"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "finding",
+        "agents",
+        "severity"
+      ],
+      "title": "CrossCheck",
+      "type": "object"
+    },
+    "Driver": {
+      "properties": {
+        "factor": {
+          "title": "Factor",
+          "type": "string"
+        },
+        "effect_weeks": {
+          "title": "Effect Weeks",
+          "type": "number"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "factor",
+        "effect_weeks",
+        "explanation"
+      ],
+      "title": "Driver",
+      "type": "object"
+    },
+    "HumanReview": {
+      "properties": {
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "title": "HumanReview",
+      "type": "object"
+    },
+    "ItemRisk": {
+      "properties": {
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "vendor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Vendor"
+        },
+        "gating_activity": {
+          "title": "Gating Activity",
+          "type": "string"
+        },
+        "gating_activity_name": {
+          "title": "Gating Activity Name",
+          "type": "string"
+        },
+        "required_on_site": {
+          "format": "date",
+          "title": "Required On Site",
+          "type": "string"
+        },
+        "forecast_p50": {
+          "format": "date",
+          "title": "Forecast P50",
+          "type": "string"
+        },
+        "forecast_p90": {
+          "format": "date",
+          "title": "Forecast P90",
+          "type": "string"
+        },
+        "slip_days_p50": {
+          "title": "Slip Days P50",
+          "type": "integer"
+        },
+        "slip_days_p90": {
+          "title": "Slip Days P90",
+          "type": "integer"
+        },
+        "total_float_days": {
+          "title": "Total Float Days",
+          "type": "integer"
+        },
+        "criticality_index": {
+          "description": "Share of Monte Carlo runs in which this item drives the finish date.",
+          "title": "Criticality Index",
+          "type": "number"
+        },
+        "expected_delay_days": {
+          "title": "Expected Delay Days",
+          "type": "number"
+        },
+        "risk_score": {
+          "title": "Risk Score",
+          "type": "number"
+        },
+        "rank": {
+          "default": 0,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "warning_signs": {
+          "items": {
+            "$ref": "#/$defs/WarningSign"
+          },
+          "title": "Warning Signs",
+          "type": "array"
+        },
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/SuggestedAction"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "forecast_basis": {
+          "title": "Forecast Basis",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "item_id",
+        "description",
+        "vendor",
+        "gating_activity",
+        "gating_activity_name",
+        "required_on_site",
+        "forecast_p50",
+        "forecast_p90",
+        "slip_days_p50",
+        "slip_days_p90",
+        "total_float_days",
+        "criticality_index",
+        "expected_delay_days",
+        "risk_score",
+        "forecast_basis"
+      ],
+      "title": "ItemRisk",
+      "type": "object"
+    },
+    "LeadTimeEstimate": {
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/AgentMeta"
+        },
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "p10_weeks": {
+          "title": "P10 Weeks",
+          "type": "number"
+        },
+        "p50_weeks": {
+          "title": "P50 Weeks",
+          "type": "number"
+        },
+        "p90_weeks": {
+          "title": "P90 Weeks",
+          "type": "number"
+        },
+        "p10_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P10 Date"
+        },
+        "p50_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P50 Date"
+        },
+        "p90_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P90 Date"
+        },
+        "vendor_quoted_weeks": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vendor Quoted Weeks"
+        },
+        "quote_realism": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How the vendor quote compares to the predicted range.",
+          "title": "Quote Realism"
+        },
+        "n_comparables": {
+          "title": "N Comparables",
+          "type": "integer"
+        },
+        "effective_n": {
+          "title": "Effective N",
+          "type": "number"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "drivers": {
+          "items": {
+            "$ref": "#/$defs/Driver"
+          },
+          "title": "Drivers",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "human_review": {
+          "$ref": "#/$defs/HumanReview"
+        }
+      },
+      "required": [
+        "meta",
+        "item_id",
+        "category",
+        "p10_weeks",
+        "p50_weeks",
+        "p90_weeks",
+        "n_comparables",
+        "effective_n",
+        "method",
+        "confidence",
+        "human_review"
+      ],
+      "title": "LeadTimeEstimate",
+      "type": "object"
+    },
+    "ModelUse": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "calls": {
+          "default": 0,
+          "title": "Calls",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "est_cost_usd": {
+          "default": 0.0,
+          "title": "Est Cost Usd",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "provider"
+      ],
+      "title": "ModelUse",
+      "type": "object"
+    },
+    "PackageDecision": {
+      "properties": {
+        "recommended_bidder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recommended Bidder"
+        },
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "why": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Why",
+          "type": "array"
+        },
+        "blockers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blockers",
+          "type": "array"
+        },
+        "requires_human_approval": {
+          "default": true,
+          "title": "Requires Human Approval",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "recommended_bidder",
+        "action",
+        "why",
+        "blockers"
+      ],
+      "title": "PackageDecision",
+      "type": "object"
+    },
+    "Plug": {
+      "properties": {
+        "scope_id": {
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "None = no defensible basis; needs estimator input.",
+          "title": "Amount"
+        },
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scope_id",
+        "basis"
+      ],
+      "title": "Plug",
+      "type": "object"
+    },
+    "ReqKind": {
+      "enum": [
+        "numeric",
+        "categorical",
+        "standard",
+        "presence"
+      ],
+      "title": "ReqKind",
+      "type": "string"
+    },
+    "Requirement": {
+      "properties": {
+        "req_id": {
+          "title": "Req Id",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "parameter": {
+          "description": "Normalized parameter key, e.g. 'sccr', 'bus_material'.",
+          "title": "Parameter",
+          "type": "string"
+        },
+        "label": {
+          "description": "Parameter as written in the spec.",
+          "title": "Label",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ReqKind"
+        },
+        "operator": {
+          "default": "==",
+          "enum": [
+            ">=",
+            "<=",
+            "==",
+            "in",
+            "includes"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Numeric value in base units (V, A, Hz, mm, kg, C, VA, W, %, days).",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Base unit of `value`.",
+          "title": "Unit"
+        },
+        "values": {
+          "description": "Accepted categorical values / standards.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "critical": {
+          "default": false,
+          "title": "Critical",
+          "type": "boolean"
+        },
+        "citation": {
+          "$ref": "#/$defs/Citation"
+        }
+      },
+      "required": [
+        "req_id",
+        "text",
+        "parameter",
+        "label",
+        "kind",
+        "citation"
+      ],
+      "title": "Requirement",
+      "type": "object"
+    },
+    "RequirementSet": {
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/AgentMeta"
+        },
+        "spec_doc": {
+          "title": "Spec Doc",
+          "type": "string"
+        },
+        "package": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Package"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          },
+          "title": "Requirements",
+          "type": "array"
+        },
+        "scope_items": {
+          "description": "Procurement scope the spec asks for (testing, training, warranty...).",
+          "items": {
+            "$ref": "#/$defs/ScopeItem"
+          },
+          "title": "Scope Items",
+          "type": "array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "human_review": {
+          "$ref": "#/$defs/HumanReview"
+        }
+      },
+      "required": [
+        "meta",
+        "spec_doc",
+        "requirements",
+        "confidence",
+        "human_review"
+      ],
+      "title": "RequirementSet",
+      "type": "object"
+    },
+    "ScheduleRiskReport": {
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/AgentMeta"
+        },
+        "data_date": {
+          "format": "date",
+          "title": "Data Date",
+          "type": "string"
+        },
+        "target_finish": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Finish"
+        },
+        "deterministic_finish": {
+          "format": "date",
+          "title": "Deterministic Finish",
+          "type": "string"
+        },
+        "finish_p50": {
+          "format": "date",
+          "title": "Finish P50",
+          "type": "string"
+        },
+        "finish_p80": {
+          "format": "date",
+          "title": "Finish P80",
+          "type": "string"
+        },
+        "finish_p90": {
+          "format": "date",
+          "title": "Finish P90",
+          "type": "string"
+        },
+        "prob_meet_target": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Prob Meet Target"
+        },
+        "expected_lateness_days": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mean days past target finish across simulations.",
+          "title": "Expected Lateness Days"
+        },
+        "critical_path": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Critical Path",
+          "type": "array"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ItemRisk"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "simulations": {
+          "title": "Simulations",
+          "type": "integer"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "human_review": {
+          "$ref": "#/$defs/HumanReview"
+        }
+      },
+      "required": [
+        "meta",
+        "data_date",
+        "target_finish",
+        "deterministic_finish",
+        "finish_p50",
+        "finish_p80",
+        "finish_p90",
+        "prob_meet_target",
+        "critical_path",
+        "items",
+        "simulations",
+        "confidence",
+        "human_review"
+      ],
+      "title": "ScheduleRiskReport",
+      "type": "object"
+    },
+    "ScopeCell": {
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/ScopeStatus"
+        },
+        "price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Itemized price stated by this bidder for this scope, if any.",
+          "title": "Price"
+        },
+        "optional_adder": {
+          "default": false,
+          "title": "Optional Adder",
+          "type": "boolean"
+        },
+        "hidden": {
+          "default": false,
+          "description": "Exclusion found outside the bid's Exclusions section.",
+          "title": "Hidden",
+          "type": "boolean"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "confidence": {
+          "default": 1.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "ScopeCell",
+      "type": "object"
+    },
+    "ScopeItem": {
+      "properties": {
+        "scope_id": {
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "critical": {
+          "default": false,
+          "title": "Critical",
+          "type": "boolean"
+        },
+        "source": {
+          "default": "taxonomy",
+          "enum": [
+            "spec",
+            "taxonomy",
+            "caller"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Citation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "scope_id",
+        "name"
+      ],
+      "title": "ScopeItem",
+      "type": "object"
+    },
+    "ScopeLine": {
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/ScopeItem"
+        },
+        "cells": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ScopeCell"
+          },
+          "description": "bidder_id -> cell",
+          "title": "Cells",
+          "type": "object"
+        }
+      },
+      "required": [
+        "scope",
+        "cells"
+      ],
+      "title": "ScopeLine",
+      "type": "object"
+    },
+    "ScopeStatus": {
+      "enum": [
+        "INCLUDED",
+        "EXCLUDED",
+        "QUALIFIED",
+        "SILENT"
+      ],
+      "title": "ScopeStatus",
+      "type": "string"
+    },
+    "SubmittalAction": {
+      "enum": [
+        "APPROVED",
+        "APPROVED_AS_NOTED",
+        "REVISE_AND_RESUBMIT",
+        "REJECTED"
+      ],
+      "title": "SubmittalAction",
+      "type": "string"
+    },
+    "SuggestedAction": {
+      "properties": {
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        },
+        "urgency": {
+          "enum": [
+            "now",
+            "this_week",
+            "this_month"
+          ],
+          "title": "Urgency",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "why",
+        "urgency"
+      ],
+      "title": "SuggestedAction",
+      "type": "object"
+    },
+    "TraceStep": {
+      "properties": {
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        },
+        "agent": {
+          "title": "Agent",
+          "type": "string"
+        },
+        "purpose": {
+          "title": "Purpose",
+          "type": "string"
+        },
+        "inputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "output_summary": {
+          "title": "Output Summary",
+          "type": "string"
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "step",
+        "agent",
+        "purpose",
+        "inputs",
+        "output_summary",
+        "duration_ms"
+      ],
+      "title": "TraceStep",
+      "type": "object"
+    },
+    "WarningSign": {
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Citation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind",
+        "detail"
+      ],
+      "title": "WarningSign",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/AgentMeta"
+    },
+    "package": {
+      "title": "Package",
+      "type": "string"
+    },
+    "requirements": {
+      "$ref": "#/$defs/RequirementSet"
+    },
+    "bid_leveling": {
+      "$ref": "#/$defs/BidLevelingReport"
+    },
+    "compliance": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ComplianceReport"
+      },
+      "title": "Compliance",
+      "type": "object"
+    },
+    "lead_times": {
+      "additionalProperties": {
+        "$ref": "#/$defs/LeadTimeEstimate"
+      },
+      "title": "Lead Times",
+      "type": "object"
+    },
+    "schedule": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ScheduleRiskReport"
+      },
+      "title": "Schedule",
+      "type": "object"
+    },
+    "outlook": {
+      "items": {
+        "$ref": "#/$defs/BidderOutlook"
+      },
+      "title": "Outlook",
+      "type": "array"
+    },
+    "cross_checks": {
+      "items": {
+        "$ref": "#/$defs/CrossCheck"
+      },
+      "title": "Cross Checks",
+      "type": "array"
+    },
+    "decision": {
+      "$ref": "#/$defs/PackageDecision"
+    },
+    "trace": {
+      "items": {
+        "$ref": "#/$defs/TraceStep"
+      },
+      "title": "Trace",
+      "type": "array"
+    },
+    "confidence": {
+      "$ref": "#/$defs/Confidence"
+    },
+    "human_review": {
+      "$ref": "#/$defs/HumanReview"
+    }
+  },
+  "required": [
+    "meta",
+    "package",
+    "requirements",
+    "bid_leveling",
+    "compliance",
+    "lead_times",
+    "schedule",
+    "outlook",
+    "cross_checks",
+    "decision",
+    "trace",
+    "confidence",
+    "human_review"
+  ],
+  "title": "PackageReview",
+  "type": "object"
+}

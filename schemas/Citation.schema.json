@@ -1,0 +1,87 @@
+{
+  "description": "A pointer to the exact place a fact came from. `quote` is verbatim source text.",
+  "properties": {
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "quote": {
+      "description": "Verbatim text from the source (verified by the grounding check).",
+      "title": "Quote",
+      "type": "string"
+    },
+    "page": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Page"
+    },
+    "line_start": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Line Start"
+    },
+    "line_end": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Line End"
+    },
+    "locator": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Human-readable locator, e.g. 'p.2 L14' or 'row 37'.",
+      "title": "Locator"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Url"
+    },
+    "verified": {
+      "default": false,
+      "description": "True once the quote was found in the source document.",
+      "title": "Verified",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "doc_id",
+    "quote"
+  ],
+  "title": "Citation",
+  "type": "object"
+}

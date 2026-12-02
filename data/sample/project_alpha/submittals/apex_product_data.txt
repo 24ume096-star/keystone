@@ -1,0 +1,36 @@
+APEX POWER SYSTEMS (FICTIONAL SAMPLE VENDOR)
+SUBMITTAL PACKAGE AP-2291 - PRODUCT DATA
+Project: Project Alpha - Data Hall 2 - Lineups SWGR-2A / SWGR-2B
+Product: Apex PowerLine LV Switchgear, Series PL-50
+
+GENERAL
+Construction: Metal-enclosed low-voltage power circuit breaker switchgear
+Listing: UL 1558 listed and labeled; designed and tested to IEEE C37.20.1
+Arc resistance: Arc-resistant Type 2B, tested to IEEE C37.20.7
+Seismic: Certified to IBC 2021, Ip = 1.5 (certificate SC-2291 attached)
+
+ELECTRICAL RATINGS
+System voltage: 480Y/277 V, 3-phase, 4-wire
+Frequency: 60 Hz
+Short-circuit current rating: 100 kA RMS symmetrical, 30 cycle short-time withstand
+Main horizontal bus: 5000 A continuous
+Bus material: Copper, silver-plated joints
+Ground bus: Copper, 1/4 x 2 in., full length
+Temperature rise: 65 deg C maximum over 40 deg C ambient
+
+CIRCUIT BREAKERS
+Type: Low-voltage power circuit breakers, UL 1066 listed, draw-out, electrically operated
+Main breaker frame: 5000 A, 100% rated
+Interrupting rating: 100 kA at 480 V
+Trip unit: Microprocessor trip unit, true RMS, LSIG with zone-selective interlocking
+Maintenance mode: Energy-reducing maintenance switch provided on all breakers 1200 A and above
+
+METERING AND COMMUNICATIONS
+Main meters: Power quality meter on each main breaker, Modbus TCP and BACnet/IP
+
+ENCLOSURE AND FINISH
+Enclosure: NEMA 1, indoor
+Finish: ANSI 61 light gray, polyester powder coat
+
+WARRANTY
+Standard warranty: 36 months from substantial completion, parts and labor

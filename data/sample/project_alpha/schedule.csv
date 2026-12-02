@@ -1,0 +1,16 @@
+activity_id,name,duration_days,predecessors,actual_start,actual_finish
+A100,Notice to proceed (data date),0,,2026-12-01,2026-12-01
+A110,Building shell and roof dry-in - Data Hall 2,150,A100,,
+A120,Electrical rooms fit-out (pads conduit grounding),90,A110,,
+A130,Utility MV service and switch station,240,A100,,
+A140,Set MV pad-mount transformers TX-2A/2B,10,A120;A130,,
+A150,Set LV switchgear SWGR-2A/2B,14,A120,,
+A160,Busway and feeder installation,75,A120,,
+A170,Set UPS modules UPS-2A..2D,14,A120,,
+A180,Set generators GEN-2A/2B/2C,21,A120,,
+A190,Terminations and megger testing,30,A140;A150;A160;A170;A180,,
+A200,Mechanical systems install (chillers CRAH piping),200,A110,,
+A210,Permanent power energization,7,A190,,
+A220,Level 4 functional performance testing,30,A210;A200,,
+A230,Level 5 integrated systems test (IST),21,A220,,
+A240,Ready for service (RFS),0,A230,,

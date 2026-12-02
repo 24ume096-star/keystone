@@ -1,0 +1,34 @@
+APEX POWER SYSTEMS (FICTIONAL SAMPLE VENDOR)
+Quotation No. AP-Q-26-0418                                   Date: November 20, 2026
+To: Project Alpha Owner Procurement Team
+Re: Project Alpha - Data Hall 2 - Section 26 23 00 Low-Voltage Switchgear (SWGR-2A, SWGR-2B)
+
+We are pleased to quote the following per plans and specification Section 26 23 00.
+
+BASE BID (two lineups, SWGR-2A and SWGR-2B) ..................... $1,312,400.00
+
+The base bid includes:
+1. Switchgear lineups SWGR-2A and SWGR-2B per specification, UL 1558 listed, arc-resistant Type 2B.
+2. Submittals and shop drawings, two revisions included.
+3. Factory witness testing for two Owner representatives - included ($14,800 value).
+4. Freight to jobsite, FOB jobsite, freight prepaid and allowed.
+5. Offloading, rigging and setting on housekeeping pads - included.
+6. Short-circuit, coordination and arc flash study per IEEE 1584 - included ($21,500).
+7. Field start-up and commissioning support, 10 working days on site - included ($36,000).
+8. Owner training, two 8-hour sessions - included.
+9. O&M manuals and seismic certification (IBC 2021, Ip = 1.5) - included.
+10. Warranty: 36 months from Substantial Completion, parts and labor - included.
+
+Exclusions:
+- Spare parts. One spare draw-out breaker of each frame size can be furnished for an add of $68,200.
+- Installation, cable and terminations (by electrical contractor).
+- Sales and use taxes.
+
+Commercial terms:
+- Lead time: submittals 3 weeks ARO; shipment 58-62 weeks after release for manufacture.
+- Pricing valid for 60 days from date of quotation.
+- Payment: 10% at order, 90% net 30 upon delivery.
+- Price is firm for shipments within the quoted lead time.
+
+Sincerely,
+Apex Power Systems - Sales Engineering

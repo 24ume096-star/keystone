@@ -1,0 +1,34 @@
+# Public lead-time ranges used ONLY to (a) calibrate the synthetic order history in
+# data/sample/lead_time_history.csv and (b) give a low-confidence fallback range when a caller has
+# no history for a category. Retrieved 2026-12-02. Weeks from order to delivery.
+lv_switchgear:
+  low: 44
+  high: 84
+  note: "Switchgear average 44 weeks (Wood Mackenzie Q2 2025 survey); data-center-class switchboards/switchgear 52 to 84+ weeks per contractor quotes (early 2026)."
+  sources:
+    - https://www.woodmac.com/news/opinion/mind-the-gap-tackling-supply-chain-challenges-in-the-electric-td-sector/
+    - https://www.gigaenergy.com/blog/lead-time-delays-for-data-centers
+mv_switchgear:
+  low: 52
+  high: 80
+  note: "Medium-voltage switchgear, 15 kV class: 52 to 80 weeks (Terrapin Construction Group, 2026)."
+  sources:
+    - https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026
+pad_transformer:
+  low: 40
+  high: 65
+  note: "Pad-mount distribution transformers 0-5 MVA: 40 to 65 weeks (Terrapin Construction Group, 2026)."
+  sources:
+    - https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026
+generator:
+  low: 50
+  high: 78
+  note: "Diesel generators 1,500-3,000 kW: 50 to 78 weeks (Terrapin Construction Group, 2026)."
+  sources:
+    - https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026
+ups:
+  low: 30
+  high: 48
+  note: "UPS 500-1,500 kVA: 30 to 48 weeks (2026 table citing Terrapin data)."
+  sources:
+    - https://www.industrialsage.com/switchgear-lead-times-2026/

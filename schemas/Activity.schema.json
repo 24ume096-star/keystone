@@ -1,0 +1,66 @@
+{
+  "properties": {
+    "activity_id": {
+      "title": "Activity Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "duration_days": {
+      "title": "Duration Days",
+      "type": "integer"
+    },
+    "predecessors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Predecessors",
+      "type": "array"
+    },
+    "lag_days": {
+      "default": 0,
+      "title": "Lag Days",
+      "type": "integer"
+    },
+    "actual_start": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actual Start"
+    },
+    "actual_finish": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actual Finish"
+    },
+    "is_milestone": {
+      "default": false,
+      "title": "Is Milestone",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "activity_id",
+    "name",
+    "duration_days"
+  ],
+  "title": "Activity",
+  "type": "object"
+}

@@ -1,0 +1,26 @@
+BRIGHTLINE ELECTRICAL SUPPLY (FICTIONAL SAMPLE VENDOR)
+Product Data Submittal - BL-PD-7731
+Job: Project Alpha DH2 Main Distribution
+
+Offering: Brightline VersaBoard Power Switchboard, Model VB-5000
+
+This switchboard is built and labeled to UL 891 and NEMA PB 2. It provides a compact, cost
+effective alternative for data center main distribution.
+
+Ratings
+Rated voltage 480Y/277V, 3 phase 4 wire, 60 Hz
+Bus bracing 100 kA at 480 V (3-cycle)
+Main bus rated 5000A, aluminum, tin-plated
+Ground bus aluminum, full length
+
+Protective devices
+Main: 5000 A insulated case circuit breaker, fixed mounted, 100% rated
+Feeders: insulated case and molded case breakers, fixed mounted
+Interrupting capacity 100kA at 480V
+Trip units: electronic, LSI functions standard (ground fault available as option)
+Metering: multifunction meter on main, Modbus RTU
+
+Enclosure: NEMA 1, ANSI 61 gray
+Temperature rise: 65 C over 40 C ambient
+
+Warranty: 18 months from shipment or 12 months from energization, whichever occurs first.

@@ -1,0 +1,104 @@
+{
+  "seed": 2026,
+  "generated_on": "2026-12-02",
+  "compliance_dev": {
+    "cases": 150,
+    "requirements": 1588,
+    "extraction_recall": 1.0,
+    "status_accuracy_on_extracted": 0.993,
+    "end_to_end_accuracy": 0.993,
+    "deviation_recall": 1.0,
+    "deviation_precision": 1.0,
+    "unsafe_pass_rate": 0.0,
+    "abstain_rate": 0.007,
+    "ms_per_case": 3.3,
+    "confusion": {
+      "COMPLIES->COMPLIES": 1057,
+      "DEVIATES->DEVIATES": 300,
+      "MISSING->MISSING": 220,
+      "MISSING->NEEDS_REVIEW": 11
+    }
+  },
+  "bid_leveling_dev": {
+    "bids": 150,
+    "scope_cells": 1500,
+    "cell_accuracy": 1.0,
+    "exclusion_recall": 1.0,
+    "exclusion_precision": 1.0,
+    "hidden_exclusion_recall": 1.0,
+    "exclusion_marked_included_rate": 0.0,
+    "adder_price_accuracy": 1.0,
+    "base_price_accuracy": 1.0,
+    "lead_time_accuracy": 1.0,
+    "condition_recall": 1.0,
+    "false_conditions_per_bid": 0.0,
+    "ms_per_bid": 3.0,
+    "confusion": {
+      "EXCLUDED->EXCLUDED": 636,
+      "INCLUDED->INCLUDED": 737,
+      "SILENT->SILENT": 127
+    }
+  },
+  "compliance_holdout": {
+    "cases": 150,
+    "requirements": 1588,
+    "extraction_recall": 0.838,
+    "status_accuracy_on_extracted": 0.986,
+    "end_to_end_accuracy": 0.826,
+    "deviation_recall": 0.82,
+    "deviation_precision": 1.0,
+    "unsafe_pass_rate": 0.0,
+    "abstain_rate": 0.014,
+    "ms_per_case": 3.3,
+    "confusion": {
+      "COMPLIES->COMPLIES": 884,
+      "COMPLIES->NOT_EXTRACTED": 173,
+      "DEVIATES->DEVIATES": 246,
+      "DEVIATES->NEEDS_REVIEW": 8,
+      "DEVIATES->NOT_EXTRACTED": 46,
+      "MISSING->MISSING": 181,
+      "MISSING->NEEDS_REVIEW": 11,
+      "MISSING->NOT_EXTRACTED": 39
+    }
+  },
+  "bid_leveling_holdout": {
+    "bids": 150,
+    "scope_cells": 1500,
+    "cell_accuracy": 0.931,
+    "exclusion_recall": 0.839,
+    "exclusion_precision": 1.0,
+    "hidden_exclusion_recall": 0.532,
+    "exclusion_marked_included_rate": 0.161,
+    "adder_price_accuracy": 1.0,
+    "base_price_accuracy": 0.793,
+    "lead_time_accuracy": 1.0,
+    "condition_recall": 0.591,
+    "false_conditions_per_bid": 0.0,
+    "ms_per_bid": 3.2,
+    "confusion": {
+      "EXCLUDED->EXCLUDED": 537,
+      "EXCLUDED->INCLUDED": 103,
+      "INCLUDED->INCLUDED": 737,
+      "SILENT->SILENT": 123
+    }
+  },
+  "lead_time_backtest": {
+    "orders_backtested": 76,
+    "test_window": "orders placed on/after 2025-07-01, predicted with data available at order date",
+    "p10_p90_coverage": 0.961,
+    "target_coverage": 0.8,
+    "p50_mae_weeks": 2.91,
+    "baseline_vendor_quote_mae_weeks": 5.03,
+    "baseline_category_median_mae_weeks": 6.89,
+    "mean_interval_width_weeks": 13.9,
+    "coverage_by_category": {
+      "ups": 1.0,
+      "mv_switchgear": 1.0,
+      "pad_transformer": 0.909,
+      "lv_switchgear": 0.949,
+      "generator": 1.0
+    },
+    "ms_per_prediction": 2.8,
+    "note": "History is synthetic (see DATA.md); replace with your own PO history to measure on real data."
+  }
+}

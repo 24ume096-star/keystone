@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "keystone": {
+      "command": "keystone",
+      "args": ["mcp"],
+      "env": { "KEYSTONE_LLM_PROVIDER": "none" }
+    }
+  }
+}

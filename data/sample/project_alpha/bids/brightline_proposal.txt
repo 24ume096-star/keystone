@@ -1,0 +1,31 @@
+BRIGHTLINE ELECTRICAL SUPPLY (FICTIONAL SAMPLE VENDOR)
+Proposal BL-7731                                                November 24, 2026
+
+Dear Procurement Team,
+
+Thank you for the opportunity to quote Project Alpha Data Hall 2 main distribution. Our offering is
+the Brightline VersaBoard power switchboard, a cost-effective alternative to the specified
+switchgear, with aluminum bus.
+
+Our lump sum price for SWGR-2A and SWGR-2B is $1,086,000.00 (USD).
+
+This price includes the equipment, submittal drawings, owner training (one 4-hour session only),
+O&M manuals and our standard arc flash study. Equipment ships FOB factory, freight collect. Start-up
+and commissioning services are not part of this proposal and can be provided under a separate field
+service agreement at $2,150 per day plus travel. Offloading and rigging are the responsibility of
+the purchaser. Factory witness testing can be arranged at $9,500 per day.
+
+Delivery: 40-44 weeks after receipt of order.
+
+Clarifications:
+1. This quotation is valid for 15 days.
+2. Pricing is subject to a metals escalation adjustment based on the COMEX copper and aluminum
+   index at time of shipment.
+3. Any tariffs or duties enacted after the date of this proposal will be passed through at cost.
+4. Payment terms: 35% with order, 50% upon release to manufacture, 15% net 30.
+5. Seller shall not be liable for liquidated or consequential damages.
+
+Exclusions: spare parts, seismic certification, NETA testing.
+
+Regards,
+Brightline Electrical Supply - Project Quotations

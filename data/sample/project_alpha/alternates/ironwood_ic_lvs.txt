@@ -1,0 +1,23 @@
+IRONWOOD CONTROLS (FICTIONAL SAMPLE VENDOR)
+Product data sheet DS-LVS-2026
+Product: Ironwood IC-LVS low-voltage power switchgear
+
+Construction: metal-enclosed low-voltage power circuit breaker switchgear, UL 1558 labeled,
+designed and tested to IEEE C37.20.1. Arc-resistant Type 2B per IEEE C37.20.7.
+
+Ratings
+System voltage: 480Y/277 V, 3-phase, 4-wire, 60 Hz
+Short-circuit current rating: 100 kA symmetrical
+Short-time withstand: 30 cycles
+Main bus: 5000 A, copper, silver-plated
+Ground bus: copper
+Temperature rise: 65 C over 40 C ambient
+
+Breakers: UL 1066 low-voltage power circuit breakers, draw-out, electrically operated.
+Main breaker frame: 5000 A, 100% rated. Interrupting rating: 100 kA.
+Trip unit: LSIG, true RMS, zone-selective interlocking.
+Energy-reducing maintenance switch on breakers 1200 A and above.
+Power quality meter on each main with Modbus TCP communications.
+
+Enclosure: NEMA 1. Finish: ANSI 61 gray.
+Warranty: 36 months from substantial completion.

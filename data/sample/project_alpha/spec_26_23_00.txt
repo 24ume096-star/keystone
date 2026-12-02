@@ -1,0 +1,61 @@
+PROJECT ALPHA - DATA HALL 2 (SAMPLE PROJECT - AUTHORED BY TEAM FOR DEMONSTRATION)
+SECTION 26 23 00 - LOW-VOLTAGE SWITCHGEAR
+
+PART 1 - GENERAL
+
+1.1 SUMMARY
+A. Section includes metal-enclosed, low-voltage power circuit breaker switchgear for Data Hall 2 main distribution, lineups SWGR-2A and SWGR-2B, as shown on the one-line diagram E-601.
+
+1.2 ACTION SUBMITTALS
+A. Product data for each type of switchgear, circuit breaker, trip unit and meter.
+B. Shop drawings: dimensioned plans, elevations, one-line diagram, nameplate schedule and bus details.
+C. Short-circuit, protective device coordination and arc flash study prepared by the Supplier per IEEE 1584, submitted with shop drawings.
+
+1.3 CLOSEOUT SUBMITTALS
+A. Operation and maintenance manuals, including trip unit settings and spare parts lists.
+
+1.4 QUALITY ASSURANCE
+A. Switchgear shall be listed and labeled per UL 1558 and shall comply with IEEE C37.20.1.
+B. Factory witness testing: two Owner representatives shall witness production tests at the factory. Supplier shall include all costs of the witness test except Owner travel.
+C. Seismic certification: provide seismic certification per IBC 2021 with importance factor Ip = 1.5.
+
+1.5 DELIVERY, STORAGE AND HANDLING
+A. Deliver equipment FOB jobsite, freight prepaid, in shipping splits not exceeding 96 in. in width.
+B. Supplier shall provide offloading, rigging and setting in place on housekeeping pads.
+
+1.6 WARRANTY
+A. Warranty period: not less than three (3) years from date of Substantial Completion, parts and labor.
+
+PART 2 - PRODUCTS
+
+2.1 SWITCHGEAR RATINGS
+A. Voltage rating: 480Y/277 V, 3-phase, 4-wire, 60 Hz.
+B. Short-circuit current rating: not less than 100 kA symmetrical at 480 V, with 30-cycle short-time withstand.
+C. Main bus: copper, silver-plated at joints, rated 5000 A continuous.
+D. Ground bus: copper, full length of lineup.
+E. Temperature rise of bus shall not exceed 65 deg C above 40 deg C ambient.
+F. Enclosure: NEMA 1 indoor, ANSI 61 light gray finish.
+
+2.2 CIRCUIT BREAKERS
+A. Main and feeder breakers: low-voltage power circuit breakers per UL 1066, draw-out mounted, electrically operated.
+B. Main breaker frame: 5000 A, 100 percent rated.
+C. Interrupting rating: minimum 100 kA at 480 V.
+D. Trip units: microprocessor-based, true RMS sensing, with LSIG protection functions and zone-selective interlocking.
+E. Provide energy-reducing maintenance switch on each main and feeder breaker rated 1200 A and above.
+
+2.3 METERING
+A. Provide power quality meter on each main breaker with Modbus TCP communications.
+
+2.4 ARC RESISTANCE
+A. Switchgear shall be arc-resistant Type 2B, tested per IEEE C37.20.7.
+
+PART 3 - EXECUTION
+
+3.1 FIELD SERVICES
+A. Start-up: Supplier's factory-trained field engineer shall inspect, start up and assist commissioning, minimum 10 working days on site.
+
+3.2 DEMONSTRATION AND SPARES
+A. Training: Supplier shall train Owner's maintenance personnel, two sessions of 8 hours each.
+B. Spare parts: furnish one spare draw-out breaker of each frame size used.
+
+END OF SECTION 26 23 00

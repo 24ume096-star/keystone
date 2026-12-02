@@ -1,0 +1,58 @@
+# Procurement scope taxonomy for equipment packages. Bid leveling lines bids up on these
+# items. When a spec is given, only items the spec actually asks for (plus 'always' items)
+# become the scope baseline, each cited to the spec line that requires it.
+items:
+  equipment:
+    name: Equipment per specification
+    always: true
+    critical: true
+    synonyms: [switchgear, lineup, line-up, equipment as specified, base equipment, base scope, per plans and specifications]
+  submittals:
+    name: Submittals / shop drawings
+    critical: false
+    synonyms: [submittals, submittal, shop drawings, approval drawings, product data]
+  factory_testing:
+    name: Factory witness testing
+    critical: false
+    synonyms: [factory witness test, factory witness testing, witness testing, witnessed factory test, factory acceptance test, fat, witness test]
+  freight:
+    name: Freight to jobsite
+    always: true
+    critical: false
+    synonyms: [freight, shipping, delivery to jobsite, delivered to site, fob jobsite, fob destination, fob factory, fob shipping point, ex works, exw, transportation]
+  offloading:
+    name: Offloading, rigging and setting
+    critical: false
+    synonyms: [offloading, off-loading, unloading, rigging, hoisting, setting in place, set in place, placement, crane]
+  startup:
+    name: Field start-up and commissioning support
+    critical: true
+    synonyms: [start-up, startup, start up, commissioning, energization support, field service, field engineering, field engineer]
+  field_testing:
+    name: Field acceptance testing (NETA)
+    critical: false
+    synonyms: [neta, acceptance testing, field testing, field acceptance, ats testing]
+  studies:
+    name: Arc flash & coordination study
+    critical: false
+    synonyms: [arc flash, arc-flash, coordination study, short-circuit study, short circuit study, power system study, power systems study, protective device coordination]
+  spare_parts:
+    name: Spare parts
+    critical: false
+    synonyms: [spare parts, spares, spare breaker, spare fuses]
+  training:
+    name: Owner training
+    critical: false
+    synonyms: [training, instruction of owner, owner instruction, operator training]
+  warranty:
+    name: Warranty per specification
+    critical: false
+    synonyms: [warranty, guarantee]
+  om_manuals:
+    name: O&M manuals / closeout docs
+    critical: false
+    synonyms: [o&m, operation and maintenance, operations and maintenance, closeout documents, as-built]
+  seismic:
+    name: Seismic certification
+    critical: false
+    synonyms: [seismic certification, seismic, ibc certification, oshpd]

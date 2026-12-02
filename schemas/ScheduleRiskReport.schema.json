@@ -1,0 +1,498 @@
+{
+  "$defs": {
+    "AgentMeta": {
+      "properties": {
+        "agent": {
+          "title": "Agent",
+          "type": "string"
+        },
+        "agent_version": {
+          "default": "1.0.0",
+          "title": "Agent Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "keystone/1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "duration_ms": {
+          "default": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "models": {
+          "items": {
+            "$ref": "#/$defs/ModelUse"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "agent",
+        "run_id"
+      ],
+      "title": "AgentMeta",
+      "type": "object"
+    },
+    "Citation": {
+      "description": "A pointer to the exact place a fact came from. `quote` is verbatim source text.",
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "quote": {
+          "description": "Verbatim text from the source (verified by the grounding check).",
+          "title": "Quote",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "line_start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Start"
+        },
+        "line_end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line End"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Human-readable locator, e.g. 'p.2 L14' or 'row 37'.",
+          "title": "Locator"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "verified": {
+          "default": false,
+          "description": "True once the quote was found in the source document.",
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "doc_id",
+        "quote"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Confidence": {
+      "properties": {
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "score",
+        "rationale"
+      ],
+      "title": "Confidence",
+      "type": "object"
+    },
+    "HumanReview": {
+      "properties": {
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "title": "HumanReview",
+      "type": "object"
+    },
+    "ItemRisk": {
+      "properties": {
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "vendor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Vendor"
+        },
+        "gating_activity": {
+          "title": "Gating Activity",
+          "type": "string"
+        },
+        "gating_activity_name": {
+          "title": "Gating Activity Name",
+          "type": "string"
+        },
+        "required_on_site": {
+          "format": "date",
+          "title": "Required On Site",
+          "type": "string"
+        },
+        "forecast_p50": {
+          "format": "date",
+          "title": "Forecast P50",
+          "type": "string"
+        },
+        "forecast_p90": {
+          "format": "date",
+          "title": "Forecast P90",
+          "type": "string"
+        },
+        "slip_days_p50": {
+          "title": "Slip Days P50",
+          "type": "integer"
+        },
+        "slip_days_p90": {
+          "title": "Slip Days P90",
+          "type": "integer"
+        },
+        "total_float_days": {
+          "title": "Total Float Days",
+          "type": "integer"
+        },
+        "criticality_index": {
+          "description": "Share of Monte Carlo runs in which this item drives the finish date.",
+          "title": "Criticality Index",
+          "type": "number"
+        },
+        "expected_delay_days": {
+          "title": "Expected Delay Days",
+          "type": "number"
+        },
+        "risk_score": {
+          "title": "Risk Score",
+          "type": "number"
+        },
+        "rank": {
+          "default": 0,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "warning_signs": {
+          "items": {
+            "$ref": "#/$defs/WarningSign"
+          },
+          "title": "Warning Signs",
+          "type": "array"
+        },
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/SuggestedAction"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "forecast_basis": {
+          "title": "Forecast Basis",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "item_id",
+        "description",
+        "vendor",
+        "gating_activity",
+        "gating_activity_name",
+        "required_on_site",
+        "forecast_p50",
+        "forecast_p90",
+        "slip_days_p50",
+        "slip_days_p90",
+        "total_float_days",
+        "criticality_index",
+        "expected_delay_days",
+        "risk_score",
+        "forecast_basis"
+      ],
+      "title": "ItemRisk",
+      "type": "object"
+    },
+    "ModelUse": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "calls": {
+          "default": 0,
+          "title": "Calls",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "est_cost_usd": {
+          "default": 0.0,
+          "title": "Est Cost Usd",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "provider"
+      ],
+      "title": "ModelUse",
+      "type": "object"
+    },
+    "SuggestedAction": {
+      "properties": {
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        },
+        "urgency": {
+          "enum": [
+            "now",
+            "this_week",
+            "this_month"
+          ],
+          "title": "Urgency",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "why",
+        "urgency"
+      ],
+      "title": "SuggestedAction",
+      "type": "object"
+    },
+    "WarningSign": {
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Citation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind",
+        "detail"
+      ],
+      "title": "WarningSign",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/AgentMeta"
+    },
+    "data_date": {
+      "format": "date",
+      "title": "Data Date",
+      "type": "string"
+    },
+    "target_finish": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Target Finish"
+    },
+    "deterministic_finish": {
+      "format": "date",
+      "title": "Deterministic Finish",
+      "type": "string"
+    },
+    "finish_p50": {
+      "format": "date",
+      "title": "Finish P50",
+      "type": "string"
+    },
+    "finish_p80": {
+      "format": "date",
+      "title": "Finish P80",
+      "type": "string"
+    },
+    "finish_p90": {
+      "format": "date",
+      "title": "Finish P90",
+      "type": "string"
+    },
+    "prob_meet_target": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Prob Meet Target"
+    },
+    "expected_lateness_days": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Mean days past target finish across simulations.",
+      "title": "Expected Lateness Days"
+    },
+    "critical_path": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Critical Path",
+      "type": "array"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ItemRisk"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "simulations": {
+      "title": "Simulations",
+      "type": "integer"
+    },
+    "confidence": {
+      "$ref": "#/$defs/Confidence"
+    },
+    "human_review": {
+      "$ref": "#/$defs/HumanReview"
+    }
+  },
+  "required": [
+    "meta",
+    "data_date",
+    "target_finish",
+    "deterministic_finish",
+    "finish_p50",
+    "finish_p80",
+    "finish_p90",
+    "prob_meet_target",
+    "critical_path",
+    "items",
+    "simulations",
+    "confidence",
+    "human_review"
+  ],
+  "title": "ScheduleRiskReport",
+  "type": "object"
+}

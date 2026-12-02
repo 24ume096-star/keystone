@@ -1,0 +1,5 @@
+item_id,description,category,vendor,status,gating_activity,po_release_date,planned_release_date,quoted_lead_weeks,promised_delivery_date,last_vendor_update,promise_changes,ampacity_a,kva,kw,custom_level
+SWGR-2,LV switchgear SWGR-2A/2B 480V 5000A (this package),lv_switchgear,,not_awarded,A150,,2026-12-22,,,,0,5000,,,engineered
+GEN-2,Diesel generators GEN-2A/2B/2C 2500 kW,generator,Meridian Power Gen,in_fabrication,A180,2026-11-02,,62,2028-01-03,2026-10-19,2,,,2500,configured
+UPS-2,UPS modules UPS-2A..2D 1250 kVA,ups,Vantage Critical Power,submittal_review,A170,,2027-01-11,42,,2026-11-24,0,,1250,,configured
+TX-2,Pad-mount transformers TX-2A/2B 2500 kVA,pad_transformer,Northgate Transformer,in_fabrication,A140,2026-04-15,,50,2027-03-31,2026-11-18,0,,2500,,configured

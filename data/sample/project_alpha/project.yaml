@@ -1,0 +1,25 @@
+# Project Alpha (SAMPLE) - inputs the procurement team supplies. Every value here is an
+# input, not something the agents assume. Edit to match your project.
+project: Project Alpha - Data Hall 2
+package: 26 23 00 Low-Voltage Switchgear (SWGR-2A/2B)
+data_date: 2026-12-01
+target_finish: 2028-07-31        # Ready-for-service date in the owner contract
+cost_of_delay_per_day: 50000     # USD/day of late RFS (owner-provided; used for risk-adjusted award)
+award_by: 2026-12-22             # planned PO release for this package
+package_item_id: SWGR-2          # row in po_register.csv that this package fills
+spec: spec_26_23_00.pdf
+bids:
+  apex: bids/apex_quote.pdf
+  brightline: bids/brightline_proposal.txt
+  cobalt: bids/cobalt_quotation.txt
+submittals:
+  apex: submittals/apex_product_data.txt
+  brightline: submittals/brightline_product_data.txt
+  cobalt: submittals/cobalt_product_data.txt
+vendor_names:                    # bidder id -> vendor name used in order history
+  apex: Apex Power Systems
+  brightline: Brightline Electrical Supply
+  cobalt: Cobalt Switchgear Co.
+schedule: schedule.csv
+po_register: po_register.csv
+history: ../lead_time_history.csv

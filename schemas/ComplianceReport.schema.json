@@ -1,0 +1,447 @@
+{
+  "$defs": {
+    "AgentMeta": {
+      "properties": {
+        "agent": {
+          "title": "Agent",
+          "type": "string"
+        },
+        "agent_version": {
+          "default": "1.0.0",
+          "title": "Agent Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "keystone/1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "duration_ms": {
+          "default": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "models": {
+          "items": {
+            "$ref": "#/$defs/ModelUse"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "agent",
+        "run_id"
+      ],
+      "title": "AgentMeta",
+      "type": "object"
+    },
+    "Citation": {
+      "description": "A pointer to the exact place a fact came from. `quote` is verbatim source text.",
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "quote": {
+          "description": "Verbatim text from the source (verified by the grounding check).",
+          "title": "Quote",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "line_start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Start"
+        },
+        "line_end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line End"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Human-readable locator, e.g. 'p.2 L14' or 'row 37'.",
+          "title": "Locator"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "verified": {
+          "default": false,
+          "description": "True once the quote was found in the source document.",
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "doc_id",
+        "quote"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ComplianceItem": {
+      "properties": {
+        "requirement": {
+          "$ref": "#/$defs/Requirement"
+        },
+        "status": {
+          "$ref": "#/$defs/ComplianceStatus"
+        },
+        "found": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the submittal states, verbatim-normalized.",
+          "title": "Found"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "evidence": {
+          "description": "Submittal citations.",
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        }
+      },
+      "required": [
+        "requirement",
+        "status",
+        "explanation",
+        "confidence"
+      ],
+      "title": "ComplianceItem",
+      "type": "object"
+    },
+    "ComplianceStatus": {
+      "enum": [
+        "COMPLIES",
+        "DEVIATES",
+        "MISSING",
+        "NEEDS_REVIEW"
+      ],
+      "title": "ComplianceStatus",
+      "type": "string"
+    },
+    "Confidence": {
+      "properties": {
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "score",
+        "rationale"
+      ],
+      "title": "Confidence",
+      "type": "object"
+    },
+    "HumanReview": {
+      "properties": {
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "title": "HumanReview",
+      "type": "object"
+    },
+    "ModelUse": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "calls": {
+          "default": 0,
+          "title": "Calls",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "est_cost_usd": {
+          "default": 0.0,
+          "title": "Est Cost Usd",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "provider"
+      ],
+      "title": "ModelUse",
+      "type": "object"
+    },
+    "ReqKind": {
+      "enum": [
+        "numeric",
+        "categorical",
+        "standard",
+        "presence"
+      ],
+      "title": "ReqKind",
+      "type": "string"
+    },
+    "Requirement": {
+      "properties": {
+        "req_id": {
+          "title": "Req Id",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "parameter": {
+          "description": "Normalized parameter key, e.g. 'sccr', 'bus_material'.",
+          "title": "Parameter",
+          "type": "string"
+        },
+        "label": {
+          "description": "Parameter as written in the spec.",
+          "title": "Label",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ReqKind"
+        },
+        "operator": {
+          "default": "==",
+          "enum": [
+            ">=",
+            "<=",
+            "==",
+            "in",
+            "includes"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Numeric value in base units (V, A, Hz, mm, kg, C, VA, W, %, days).",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Base unit of `value`.",
+          "title": "Unit"
+        },
+        "values": {
+          "description": "Accepted categorical values / standards.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "critical": {
+          "default": false,
+          "title": "Critical",
+          "type": "boolean"
+        },
+        "citation": {
+          "$ref": "#/$defs/Citation"
+        }
+      },
+      "required": [
+        "req_id",
+        "text",
+        "parameter",
+        "label",
+        "kind",
+        "citation"
+      ],
+      "title": "Requirement",
+      "type": "object"
+    },
+    "SubmittalAction": {
+      "enum": [
+        "APPROVED",
+        "APPROVED_AS_NOTED",
+        "REVISE_AND_RESUBMIT",
+        "REJECTED"
+      ],
+      "title": "SubmittalAction",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/AgentMeta"
+    },
+    "spec_doc": {
+      "title": "Spec Doc",
+      "type": "string"
+    },
+    "submittal_doc": {
+      "title": "Submittal Doc",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ComplianceItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Counts",
+      "type": "object"
+    },
+    "critical_deviations": {
+      "description": "req_ids",
+      "items": {
+        "type": "string"
+      },
+      "title": "Critical Deviations",
+      "type": "array"
+    },
+    "recommended_action": {
+      "$ref": "#/$defs/SubmittalAction"
+    },
+    "confidence": {
+      "$ref": "#/$defs/Confidence"
+    },
+    "human_review": {
+      "$ref": "#/$defs/HumanReview"
+    }
+  },
+  "required": [
+    "meta",
+    "spec_doc",
+    "submittal_doc",
+    "items",
+    "counts",
+    "recommended_action",
+    "confidence",
+    "human_review"
+  ],
+  "title": "ComplianceReport",
+  "type": "object"
+}

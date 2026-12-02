@@ -1,0 +1,29 @@
+COBALT SWITCHGEAR CO. (FICTIONAL SAMPLE VENDOR)
+Technical Submittal TS-1408, Revision 0
+Project Alpha / Data Hall 2 / SWGR-2A, SWGR-2B
+
+1. Equipment description
+   Cobalt CX-LV metal-enclosed low voltage switchgear, UL 1558 labeled, built to IEEE C37.20.1.
+   Arc-resistant construction Type 2B per IEEE C37.20.7.
+
+2. Ratings table
+   Nominal system voltage ........ 480Y/277 V, 3 phase, 4 wire, 60 Hz
+   Short-time withstand ........... 100 kA, 30 cycles
+   Main bus continuous rating ..... 5000 A, copper, silver plated
+   Ground bus ..................... copper
+   Temperature rise ............... 65 C (40 C ambient)
+
+3. Breakers
+   Main and feeder devices are UL 1066 low voltage power circuit breakers, draw-out construction,
+   electrically operated. Main frame 5000 A, 100% rated. Interrupting rating 100 kA at 480 V.
+   Trip units with LSIG protection and zone-selective interlocking.
+   Arc energy reduction maintenance switch on breakers 1200 A and above.
+
+4. Metering
+   Power quality meter on each main, Modbus TCP.
+
+5. Enclosure
+   NEMA 1 indoor. Finish ANSI 49 medium gray.
+
+6. Warranty
+   Cobalt standard warranty: 24 months from energization.

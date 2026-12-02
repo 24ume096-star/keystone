@@ -1,0 +1,9 @@
+DELTA RIDGE ELECTRIC (FICTIONAL SAMPLE VENDOR)
+Product: Delta Ridge DB-6 distribution switchboard
+
+DB-6 switchboards are UL 891 listed for service entrance and distribution.
+Rated voltage 480Y/277 V, 3 phase 4 wire, 60 Hz. Bus bracing 100 kA, 3-cycle.
+Main bus 5000 A, copper. Main device: 5000 A insulated case breaker, fixed mounted.
+Trip unit: LSIG.
+Enclosure: NEMA 1.
+Standard warranty: 18 months from shipment.

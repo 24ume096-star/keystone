@@ -1,0 +1,27 @@
+# One command:  docker compose up            -> API :8000 (+ HTML brief at /) and MCP over HTTP :8765/mcp
+#               docker compose --profile llm up  -> also starts a local Ollama for the optional open-weight fallback
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      KEYSTONE_LLM_PROVIDER: ${KEYSTONE_LLM_PROVIDER:-none}
+      KEYSTONE_LLM_MODEL: ${KEYSTONE_LLM_MODEL:-qwen2.5:14b-instruct}
+      OLLAMA_HOST: http://ollama:11434
+    volumes: ["./data:/app/data"]
+  mcp:
+    build: .
+    command: ["keystone", "mcp", "--http", "--host", "0.0.0.0", "--port", "8765"]
+    ports: ["8765:8765"]
+    environment:
+      KEYSTONE_LLM_PROVIDER: ${KEYSTONE_LLM_PROVIDER:-none}
+      KEYSTONE_LLM_MODEL: ${KEYSTONE_LLM_MODEL:-qwen2.5:14b-instruct}
+      OLLAMA_HOST: http://ollama:11434
+    volumes: ["./data:/app/data"]
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    ports: ["11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+volumes:
+  ollama: {}

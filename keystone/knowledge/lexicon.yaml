@@ -1,0 +1,149 @@
+# Domain lexicon: how parameters are named in specs, submittals and data sheets.
+# This is vocabulary, not answers: it tells the agents that "SCCR", "bus bracing" and
+# "short-circuit withstand" talk about the same thing. Extend freely; agents read it at runtime.
+#
+# dim:        unit dimension the value must have (see units.py), or 'categorical'
+# default_op: operator when the spec gives no cue word ('minimum', 'not to exceed', ...)
+# critical:   a deviation on this parameter blocks approval
+parameters:
+  system_voltage:
+    labels: [voltage rating, rated voltage, system voltage, nominal voltage, service voltage, operating voltage, rated maximum voltage, voltage]
+    dim: voltage
+    default_op: "=="
+    critical: true
+  frequency:
+    labels: [rated frequency, frequency]
+    dim: frequency
+    default_op: "=="
+    critical: true
+  sccr:
+    labels: [short-circuit current rating, short circuit current rating, sccr, short-circuit rating, short circuit rating, bus bracing, braced for, bracing, short-time withstand, short-circuit withstand, short circuit withstand, withstand rating, fault current rating]
+    dim: current
+    default_op: ">="
+    critical: true
+    min_value: 5000
+  withstand_duration:
+    labels: [short-time withstand, short time withstand, withstand duration, withstand, bus bracing, bracing]
+    dim: cycles
+    default_op: ">="
+    critical: true
+  interrupting_rating:
+    labels: [interrupting rating, interrupting capacity, interrupting current, kaic, aic rating, breaker interrupting]
+    dim: current
+    default_op: ">="
+    critical: true
+    min_value: 5000
+  bus_ampacity:
+    labels: [main bus rating, main bus ampacity, main bus, horizontal bus, bus rating, bus ampacity, continuous current rating, continuous rating, ampacity]
+    dim: current
+    default_op: ">="
+    critical: true
+    max_value: 10000
+  main_breaker_rating:
+    labels: [main breaker frame, main circuit breaker, main breaker, main device, main frame, frame size, frame rating]
+    dim: current
+    default_op: ">="
+    critical: true
+    max_value: 10000
+  temperature_rise:
+    labels: [temperature rise, temp rise]
+    dim: temperature
+    default_op: "<="
+    critical: false
+  ambient_temperature:
+    labels: [ambient temperature, ambient, operating temperature]
+    dim: temperature
+    default_op: ">="
+    critical: false
+  warranty:
+    labels: [warranty period, warranty, guarantee]
+    dim: time
+    default_op: ">="
+    critical: false
+  enclosure_type:
+    labels: [enclosure type, enclosure, nema type, nema rating]
+    dim: categorical
+    extract: "NEMA\\s*(?:Type\\s*)?(1A|1|2|3R|3S|3|4X|4|12|13)\\b"
+    value_prefix: "NEMA "
+    critical: true
+  phase_wire:
+    labels: [phase, wire, system configuration]
+    dim: categorical
+    extract: "(\\d)\\s*-?\\s*(?:phase|ph\\b|pole)[,\\s]*(\\d)\\s*-?\\s*wire"
+    critical: true
+  paint_finish:
+    labels: [finish, paint, color]
+    dim: categorical
+    extract: "ANSI\\s*(\\d{2})"
+    value_prefix: "ANSI "
+    critical: false
+  trip_functions:
+    labels: [trip unit, trip functions, protection functions, protective functions]
+    dim: categorical
+    extract: "\\b(LSIG|LSI|LIG|LI|LS)\\b"
+    compare: letters
+    critical: true
+
+# Categorical groups: a requirement that names one of these values is checked against
+# the submittal value from the same group, near the same subject word.
+groups:
+  bus_material:
+    subject: [bus, busbar, bus bar, conductor]
+    values:
+      copper: [copper, cu]
+      aluminum: [aluminum, aluminium, al]
+    critical: true
+  bus_plating:
+    subject: [bus, busbar, plated, plating, joints]
+    values:
+      silver: [silver-plated, silver plated, silver]
+      tin: [tin-plated, tin plated, tin]
+    critical: false
+  breaker_mounting:
+    subject: [breaker, breakers, device, devices, circuit breakers]
+    values:
+      draw-out: [draw-out, drawout, draw out, withdrawable]
+      fixed: [fixed-mounted, fixed mounted, fixed, stationary, bolt-in, bolted]
+    critical: true
+  breaker_construction:
+    subject: [breaker, breakers, circuit breakers, devices, main]
+    values:
+      power circuit breaker: [low-voltage power circuit breaker, power circuit breaker, lvpcb, ul 1066]
+      insulated case: [insulated case, insulated-case, iccb]
+      molded case: [molded case, molded-case, mccb, ul 489]
+    critical: true
+  arc_resistance:
+    subject: [arc, arc-resistant, arc resistant]
+    values:
+      arc-resistant type 2B: [type 2b]
+      arc-resistant type 2: [type 2\b]
+    critical: true
+
+# Standards. 'conflicts' are standards a vendor may substitute that do NOT satisfy the requirement.
+standards:
+  UL 1558:
+    title: Metal-enclosed low-voltage power circuit breaker switchgear
+    conflicts:
+      UL 891: "UL 891 lists switchboards, not UL 1558 switchgear: different construction and short-time withstand testing (IEEE C37.20.1 vs UL 891). Not an equivalent."
+  UL 891:
+    title: Switchboards
+    conflicts: {}
+  UL 1066:
+    title: Low-voltage AC and DC power circuit breakers used in enclosures
+    conflicts:
+      UL 489: "UL 489 molded-case breakers are not UL 1066 power circuit breakers (lower short-time ratings, not draw-out power breakers)."
+  UL 489:
+    title: Molded-case circuit breakers
+    conflicts: {}
+  IEEE C37.20.1:
+    title: Metal-enclosed LV power circuit breaker switchgear
+    conflicts: {}
+  IEEE C37.20.7:
+    title: Arc-resistant switchgear testing
+    conflicts: {}
+  UL 1008:
+    title: Transfer switch equipment
+    conflicts: {}
+  NFPA 70:
+    title: National Electrical Code
+    conflicts: {}

@@ -1,0 +1,62 @@
+{
+  "properties": {
+    "item_id": {
+      "title": "Item Id",
+      "type": "string"
+    },
+    "category": {
+      "description": "e.g. lv_switchgear, mv_switchgear, ups, generator, pad_transformer, ats, busway, chiller",
+      "title": "Category",
+      "type": "string"
+    },
+    "attributes": {
+      "additionalProperties": true,
+      "description": "ampacity_a, voltage_v, kva, kw, custom_level (standard|configured|engineered)",
+      "title": "Attributes",
+      "type": "object"
+    },
+    "vendor": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vendor"
+    },
+    "vendor_quoted_weeks": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vendor Quoted Weeks"
+    },
+    "order_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Order Date"
+    }
+  },
+  "required": [
+    "item_id",
+    "category"
+  ],
+  "title": "LeadTimeQuery",
+  "type": "object"
+}
