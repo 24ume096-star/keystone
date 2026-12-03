@@ -117,7 +117,8 @@ def render(r: PackageReview) -> str:
     out.append("<h2>Spec compliance by submittal</h2><div>")
     for b, cr in r.compliance.items():
         bad = [i for i in cr.items if i.status.value != "COMPLIES"]
-        out.append(f"<div class='card'><b>{e(b)}</b> · {pill(cr.recommended_action)} <span class='muted small'>{e(', '.join(f'{k.lower().replace("_", " ")} {v}' for k, v in cr.counts.items()))}</span>")
+        counts = ", ".join(k.lower().replace("_", " ") + f" {v}" for k, v in cr.counts.items())
+        out.append(f"<div class='card'><b>{e(b)}</b> · {pill(cr.recommended_action)} <span class='muted small'>{e(counts)}</span>")
         if bad:
             out.append("<table><tr><th>Req</th><th>Status</th><th>Finding</th></tr>")
             for i in bad:
